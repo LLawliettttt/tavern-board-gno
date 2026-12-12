@@ -43,14 +43,22 @@ asserting real ugnot balance changes through the banker, not mocks.
 ## Links
 
 - Repo: https://github.com/LLawliettttt/tavern-board-gno
-- Live realm (after deploy): https://onyx.testnets.gno.land/r/<g1-addr>/questledger — fill in after deployment
-- Demo video: fill in after recording (script: docs/VIDEO_SCRIPT.md)
+- Live realm: https://onyx.testnets.gno.land/r/g1lr2e4eh6sausezzwj6u5py27rfpsre2w2ncuet/questledger (namespace worker address; deploy pending faucet funding - see status below)
+- Demo video file: docs/media/quest-ledger-demo.mp4 (113s, in repo; upload link to fill in)
 
 ## Tech
 
 Gno realm (single package, stdlib only: chain, chain/banker,
 chain/runtime/unsafe, strconv, strings, time), Markdown Render UI, static
 HTML landing/demo page. Tests: `gno test` 8/8 PASS, `gno fmt` + `gno lint` clean.
+
+## Status 12 Des 2026 (dikerjakan agent)
+
+- Worker keys dibuat agent: poster `g1lr2e4eh6sausezzwj6u5py27rfpsre2w2ncuet`, hunter `g19pge9fypa4ld265u32fqgu78w37qr34t608cj4` (keystore lokal agent, bukan akun Ilham).
+- Namespace realm sudah diset ke alamat worker di gnomod.toml + test, retest 8/8 PASS, ter-push.
+- Video demo 113 detik jadi: docs/media/quest-ledger-demo.mp4.
+- MENTOK: faucet Onyx (faucet.gno.land) wajib hCaptcha/GitHub OAuth; agent tidak bisa melewatinya. Saldo worker masih 0, deploy+seed menunggu funding.
+- Sisa langkah manusia seminimal mungkin: selesaikan hCaptcha faucet untuk alamat poster di atas (pilih Onyx, amount terbesar), lalu agent deploy+seed; upload video; submit DoraHacks.
 
 ## Checklist langkah Ilham (urut)
 
