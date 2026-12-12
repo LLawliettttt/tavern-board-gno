@@ -1,4 +1,4 @@
-// Package tavernboard implements Tavern Board: an on-chain quest board.
+// Package questledger implements Quest Ledger: an on-chain quest board.
 //
 // Anyone can pin a quest to the board with a reward attached to the call.
 // The reward is held in escrow by this realm (it lands at the realm address
@@ -27,7 +27,7 @@
 // direct EOA call; an intermediary realm could otherwise consume the
 // envelope and still call us. Non-payable entry points reject attached
 // coins so funds are never stranded here by accident.
-package tavernboard
+package questledger
 
 import (
 	"chain"
@@ -118,19 +118,19 @@ func PostQuest(cur realm, title, description, category string, deadlineHours int
 	description = strings.TrimSpace(description)
 	category = strings.TrimSpace(category)
 	if title == "" || len(title) > maxTitleLen {
-		panic("tavernboard: title must be 1-120 characters")
+		panic("questledger: title must be 1-120 characters")
 	}
 	if len(description) > maxDescriptionLen {
-		panic("tavernboard: description too long (max 2000 characters)")
+		panic("questledger: description too long (max 2000 characters)")
 	}
 	if len(category) > maxCategoryLen {
-		panic("tavernboard: category too long (max 32 characters)")
+		panic("questledger: category too long (max 32 characters)")
 	}
 	if category == "" {
 		category = "general"
 	}
 	if deadlineHours <= 0 || deadlineHours > maxDeadlineHours {
-		panic("tavernboard: deadlineHours must be between 1 and 8760")
+		panic("questledger: deadlineHours must be between 1 and 8760")
 	}
 
 	now := time.Now()
@@ -157,13 +157,13 @@ func ClaimQuest(cur realm, id int64) {
 	hunter := mustCallerNoCoins(cur)
 	q := mustQuest(id)
 	if q.Status != StatusOpen {
-		panic("tavernboard: quest is not open")
+		panic("questledger: quest is not open")
 	}
 	if hunter == q.Poster {
-		panic("tavernboard: poster cannot claim their own quest")
+		panic("questledger: poster cannot claim their own quest")
 	}
 	if time.Now().After(q.Deadline) {
-		panic("tavernboard: quest deadline has passed")
+		panic("questledger: quest deadline has passed")
 	}
 	q.Hunter = hunter
 	q.Status = StatusClaimed
@@ -175,14 +175,14 @@ func SubmitProof(cur realm, id int64, proof string) {
 	hunter := mustCallerNoCoins(cur)
 	q := mustQuest(id)
 	if q.Status != StatusClaimed && q.Status != StatusSubmitted {
-		panic("tavernboard: quest is not claimed")
+		panic("questledger: quest is not claimed")
 	}
 	if hunter != q.Hunter {
-		panic("tavernboard: only the claiming hunter can submit proof")
+		panic("questledger: only the claiming hunter can submit proof")
 	}
 	proof = strings.TrimSpace(proof)
 	if proof == "" || len(proof) > maxProofLen {
-		panic("tavernboard: proof must be 1-500 characters")
+		panic("questledger: proof must be 1-500 characters")
 	}
 	q.Proof = proof
 	q.Status = StatusSubmitted
@@ -196,10 +196,10 @@ func ApproveQuest(cur realm, id int64) {
 	poster := mustCallerNoCoins(cur)
 	q := mustQuest(id)
 	if poster != q.Poster {
-		panic("tavernboard: only the poster can approve")
+		panic("questledger: only the poster can approve")
 	}
 	if q.Status != StatusClaimed && q.Status != StatusSubmitted {
-		panic("tavernboard: quest has no hunter to pay")
+		panic("questledger: quest has no hunter to pay")
 	}
 	// Effects before interaction: settle state, then move coins.
 	q.Status = StatusCompleted
@@ -218,10 +218,10 @@ func RejectProof(cur realm, id int64) {
 	poster := mustCallerNoCoins(cur)
 	q := mustQuest(id)
 	if poster != q.Poster {
-		panic("tavernboard: only the poster can reject proof")
+		panic("questledger: only the poster can reject proof")
 	}
 	if q.Status != StatusSubmitted {
-		panic("tavernboard: no proof awaiting review")
+		panic("questledger: no proof awaiting review")
 	}
 	q.Status = StatusClaimed
 	q.Proof = ""
@@ -235,10 +235,10 @@ func CancelQuest(cur realm, id int64) {
 	poster := mustCallerNoCoins(cur)
 	q := mustQuest(id)
 	if poster != q.Poster {
-		panic("tavernboard: only the poster can cancel")
+		panic("questledger: only the poster can cancel")
 	}
 	if q.Status != StatusOpen {
-		panic("tavernboard: only an open quest can be cancelled")
+		panic("questledger: only an open quest can be cancelled")
 	}
 	q.Status = StatusCancelled
 	pay(cur, q.Poster, q.Reward)
@@ -250,10 +250,10 @@ func AbandonQuest(cur realm, id int64) {
 	hunter := mustCallerNoCoins(cur)
 	q := mustQuest(id)
 	if q.Status != StatusClaimed && q.Status != StatusSubmitted {
-		panic("tavernboard: quest is not claimed")
+		panic("questledger: quest is not claimed")
 	}
 	if hunter != q.Hunter {
-		panic("tavernboard: only the claiming hunter can abandon")
+		panic("questledger: only the claiming hunter can abandon")
 	}
 	q.Hunter = address("")
 	q.Proof = ""
@@ -268,13 +268,13 @@ func ReclaimExpired(cur realm, id int64) {
 	poster := mustCallerNoCoins(cur)
 	q := mustQuest(id)
 	if poster != q.Poster {
-		panic("tavernboard: only the poster can reclaim")
+		panic("questledger: only the poster can reclaim")
 	}
 	if q.Status != StatusOpen && q.Status != StatusClaimed {
-		panic("tavernboard: quest cannot be reclaimed in its current state")
+		panic("questledger: quest cannot be reclaimed in its current state")
 	}
 	if !time.Now().After(q.Deadline) {
-		panic("tavernboard: deadline has not passed yet")
+		panic("questledger: deadline has not passed yet")
 	}
 	q.Status = StatusExpired
 	pay(cur, q.Poster, q.Reward)
@@ -347,22 +347,22 @@ func Render(path string) string {
 	case strings.HasPrefix(path, "quest/"):
 		id, err := strconv.ParseInt(strings.TrimPrefix(path, "quest/"), 10, 64)
 		if err != nil {
-			return "# Tavern Board\n\nUnknown quest id.\n\n[Back to the board](.)\n"
+			return "# Quest Ledger\n\nUnknown quest id.\n\n[Back to the board](.)\n"
 		}
 		for _, q := range quests {
 			if q.ID == id {
 				return renderQuest(q)
 			}
 		}
-		return "# Tavern Board\n\nQuest #" + strconv.FormatInt(id, 10) + " does not exist.\n\n[Back to the board](.)\n"
+		return "# Quest Ledger\n\nQuest #" + strconv.FormatInt(id, 10) + " does not exist.\n\n[Back to the board](.)\n"
 	default:
-		return "# Tavern Board\n\nUnknown page. Try the [board](.), [all quests](all) or the [leaderboard](leaderboard).\n"
+		return "# Quest Ledger\n\nUnknown page. Try the [board](.), [all quests](all) or the [leaderboard](leaderboard).\n"
 	}
 }
 
 func renderBoard(openOnly bool) string {
 	var b strings.Builder
-	b.WriteString("# Tavern Board\n\n")
+	b.WriteString("# Quest Ledger\n\n")
 	b.WriteString("Quests pinned by posters, rewards held in escrow on-chain. ")
 	b.WriteString("Claim a quest, submit proof, get paid when the poster approves.\n\n")
 	b.WriteString("**Open quests:** " + strconv.FormatInt(OpenQuestCount(), 10) +
@@ -431,7 +431,7 @@ func renderQuest(q *Quest) string {
 
 func renderLeaderboard() string {
 	var b strings.Builder
-	b.WriteString("# Tavern Board — Leaderboard\n\n## Top hunters\n\n")
+	b.WriteString("# Quest Ledger — Leaderboard\n\n## Top hunters\n\n")
 	hunters := sortedHunters()
 	if len(hunters) == 0 {
 		b.WriteString("_No completed quests yet._\n\n")
@@ -470,11 +470,11 @@ func renderLeaderboard() string {
 // landed at this realm.
 func mustReceiveReward(cur realm) (address, int64) {
 	if !cur.Previous().IsUserCall() {
-		panic("tavernboard: PostQuest must be called directly by a user (maketx call) with -send")
+		panic("questledger: PostQuest must be called directly by a user (maketx call) with -send")
 	}
 	coins := unsafe.OriginSend()
 	if len(coins) != 1 || coins[0].Denom != Denom || coins[0].Amount <= 0 {
-		panic("tavernboard: attach exactly one positive ugnot reward with -send")
+		panic("questledger: attach exactly one positive ugnot reward with -send")
 	}
 	return cur.Previous().Address(), coins[0].Amount
 }
@@ -483,7 +483,7 @@ func mustReceiveReward(cur realm) (address, int64) {
 // rejects attached coins so they cannot be stranded in the realm.
 func mustCallerNoCoins(cur realm) address {
 	if len(unsafe.OriginSend()) != 0 {
-		panic("tavernboard: do not attach coins to this call")
+		panic("questledger: do not attach coins to this call")
 	}
 	return cur.Previous().Address()
 }
@@ -500,7 +500,7 @@ func mustQuest(id int64) *Quest {
 			return q
 		}
 	}
-	panic("tavernboard: quest not found")
+	panic("questledger: quest not found")
 }
 
 func hunterStat(addr address) *HunterStat {

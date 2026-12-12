@@ -1,4 +1,4 @@
-package tavernboard
+package questledger
 
 import (
 	"chain"
@@ -16,7 +16,7 @@ var (
 	other   = address("g1wfjkx6tsd9jkuapjta047h6lta047h6lducc3v")
 )
 
-const realmPath = "gno.land/r/ilhamsyidiq/tavernboard"
+const realmPath = "gno.land/r/ilhamsyidiq/questledger"
 
 func balanceOf(addr address) int64 {
 	return banker.NewReadonlyBanker().GetCoin(addr, Denom)
@@ -128,12 +128,12 @@ func questByID(id int64) *Quest {
 
 // Full happy path: post (escrow) -> claim -> proof -> approve (payout).
 func TestPostClaimApprovePaysHunter(cur realm, t *testing.T) {
-	id := postAs(cur, poster, "Write a haiku about the tavern", 5000, 48)
+	id := postAs(cur, poster, "Write a haiku about Quest Ledger", 5000, 48)
 	q := questByID(id)
 	if q == nil || q.Status != StatusOpen || q.Reward != 5000 || q.Poster != poster {
 		t.Fatalf("quest not open after post: %+v", q)
 	}
-	if !strings.Contains(Render(""), "Write a haiku about the tavern") {
+	if !strings.Contains(Render(""), "Write a haiku about Quest Ledger") {
 		t.Fatalf("open quest missing from board render")
 	}
 
@@ -189,7 +189,7 @@ func TestClaimGuards(cur realm, t *testing.T) {
 
 // Rejection sends the quest back to claimed; hunter resubmits and is paid.
 func TestRejectThenResubmit(cur realm, t *testing.T) {
-	id := postAs(cur, poster, "Draw the tavern sign", 3000, 72)
+	id := postAs(cur, poster, "Draw the Quest Ledger sign", 3000, 72)
 	claimAs(cur, hunter, id)
 	proofAs(cur, hunter, id, "https://example.com/draft1")
 	rejectAs(cur, poster, id)

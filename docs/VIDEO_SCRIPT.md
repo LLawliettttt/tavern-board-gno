@@ -1,4 +1,4 @@
-# Tavern Board — 2-minute demo video script
+# Quest Ledger — 2-minute demo video script
 
 Goal: show the full escrow lifecycle on the live Onyx realm. Record screen +
 voice (or captions). Keep it under 2 minutes.
@@ -6,7 +6,7 @@ voice (or captions). Keep it under 2 minutes.
 ## Before recording
 
 - Realm deployed on Onyx; board page open in browser.
-- Two funded keys ready: `tavern` (poster) and `hunter`.
+- Two funded keys ready: `questledger` (poster) and `hunter`.
 - Terminal ready with the commands from the README "Try the full loop" section.
 - Optional: seed 2–3 extra open quests first so the board looks alive.
 
@@ -14,7 +14,7 @@ voice (or captions). Keep it under 2 minutes.
 
 **0:00–0:15 — Hook (board page on screen)**
 "Small bounties run on trust: posters fear paying for nothing, hunters fear
-working for free. Tavern Board fixes that with on-chain escrow — this whole
+working for free. Quest Ledger fixes that with on-chain escrow — this whole
 board is one Gno realm, rendered as Markdown, no backend."
 
 **0:15–0:40 — Post a quest (terminal → refresh board)**
@@ -41,5 +41,5 @@ the poster reclaims. Eight tests cover payout, refund, double-claim,
 rejection loops and deadline rules against the real banker."
 
 **1:50–2:00 — Close (board page)**
-"Tavern Board: quests pinned in public, rewards locked in escrow, paid on
+"Quest Ledger: quests pinned in public, rewards locked in escrow, paid on
 proof. Link to the realm and repo are in the submission. Come claim a quest."

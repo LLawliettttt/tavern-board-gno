@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tavern Board — on-chain quests with escrowed rewards</title>
+<title>Quest Ledger — on-chain quests with escrowed rewards</title>
 <style>
   :root{--bg:#171310;--card:#241d17;--ink:#f3e9d7;--muted:#c9b896;--accent:#e8a33d;--good:#7fc97f;--bad:#e07a5f;--line:#3d3226}
   *{box-sizing:border-box} body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink)}
@@ -32,7 +32,7 @@
 <body>
 <header>
   <div style="font-size:2.4rem">🍺📌</div>
-  <h1>Tavern Board</h1>
+  <h1>Quest Ledger</h1>
   <p class="tag">Pin a quest. The reward sits in on-chain escrow. A hunter claims it,
   submits proof, and gets paid the moment you approve. No middleman, no “trust me”.</p>
   <span class="badge">Realm status: tested locally (8/8) · Onyx testnet deployment pending</span>
@@ -52,7 +52,7 @@
   <p class="note">This demo mirrors the realm's rules locally in your browser — no chain, no wallet.
   The real board lives in the realm's Markdown <code>Render</code> on gnoweb.</p>
   <form id="postForm">
-    <label>Quest title</label><input id="fTitle" required maxlength="120" placeholder="Write a haiku about this tavern">
+    <label>Quest title</label><input id="fTitle" required maxlength="120" placeholder="Write a haiku about Quest Ledger">
     <label>Description</label><textarea id="fDesc" rows="2" maxlength="2000" placeholder="Three lines, post proof as a link"></textarea>
     <label>Category</label><input id="fCat" maxlength="32" placeholder="writing">
     <label>Reward (ugnot, escrowed)</label><input id="fReward" type="number" min="1" value="100000" required>
@@ -67,9 +67,9 @@
 
   <h2>The real thing</h2>
   <p>The product is a single dependency-free Gno realm
-  (<code>realm/tavernboard.gno</code>) with a Markdown board, quest pages and leaderboards
+  (<code>realm/questledger.gno</code>) with a Markdown board, quest pages and leaderboards
   rendered on-chain. After deployment it will live at:</p>
-  <p><code>https://onyx.testnets.gno.land/r/&lt;namespace&gt;/tavernboard</code>
+  <p><code>https://onyx.testnets.gno.land/r/&lt;namespace&gt;/questledger</code>
   <span class="note">(link goes live after the Onyx deploy — see README for exact
   <code>gnokey maketx addpkg</code> commands)</span></p>
   <p class="note">Built for the Gnome Tavern hackathon. Source, tests and deploy instructions are in the repo README.</p>

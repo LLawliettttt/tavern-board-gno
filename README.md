@@ -1,4 +1,4 @@
-# Tavern Board
+# Quest Ledger
 
 **An on-chain quest board with escrowed rewards, built as a single Gno realm.**
 
@@ -11,7 +11,7 @@ spreadsheet of who owes whom.
 > (`gno test`, 8/8 passing — see below) and is ready to deploy to the Onyx
 > testnet with the exact commands in [Deploy](#deploy-to-the-onyx-testnet).
 > The live realm link will be added here after deployment:
-> `https://onyx.testnets.gno.land/r/<namespace>/tavernboard` *(pending deploy)*
+> `https://onyx.testnets.gno.land/r/<namespace>/questledger` *(pending deploy)*
 
 ## The problem
 
@@ -23,7 +23,7 @@ docs", "test my app" — but paying for them is broken:
 - Existing bounty platforms take a cut, need accounts and KYC, and keep the
   money and the reputation locked inside their own database.
 
-Tavern Board removes the middleman: the reward is escrowed by the realm
+Quest Ledger removes the middleman: the reward is escrowed by the realm
 itself, the rules are enforced by code, and reputation (the leaderboards) is
 public chain state anyone can read.
 
@@ -80,8 +80,8 @@ One realm, no external package dependencies — only the standard library
 ```
 tavern-board-gno/
 ├── realm/
-│   ├── tavernboard.gno        # the realm: state, entry points, Render
-│   ├── tavernboard_test.gno   # 8 tests, real banker/coin flows
+│   ├── questledger.gno        # the realm: state, entry points, Render
+│   ├── questledger_test.gno   # 8 tests, real banker/coin flows
 │   └── gnomod.toml            # module path (edit namespace before deploy)
 ├── frontend/
 │   └── index.html             # static landing page + interactive demo board
@@ -141,7 +141,7 @@ actual ugnot balance changes, and rejected calls are asserted as aborts.
 1. **Create a key** (skip if you already have one):
 
    ```bash
-   gnokey add tavern
+   gnokey add questledger
    gnokey list   # note your g1... address
    ```
 
@@ -151,60 +151,60 @@ actual ugnot balance changes, and rejected calls are asserted as aborts.
    enough to cover a few hundred KB of code+state.
 
 3. **Pick your namespace.** The realm ships with
-   `gno.land/r/ilhamsyidiq/tavernboard` in `realm/gnomod.toml`. A named
+   `gno.land/r/ilhamsyidiq/questledger` in `realm/gnomod.toml`. A named
    namespace must be registered on-chain first; the zero-setup option is your
    address namespace. If you use it, edit **both** places to match:
-   - `realm/gnomod.toml` → `module = "gno.land/r/<your-g1-addr>/tavernboard"`
-   - `realm/tavernboard_test.gno` → `const realmPath = "gno.land/r/<your-g1-addr>/tavernboard"`
+   - `realm/gnomod.toml` → `module = "gno.land/r/<your-g1-addr>/questledger"`
+   - `realm/questledger_test.gno` → `const realmPath = "gno.land/r/<your-g1-addr>/questledger"`
 
 4. **Deploy** (from the repo root):
 
    ```bash
    gnokey maketx addpkg \
-     -pkgpath "gno.land/r/<your-g1-addr>/tavernboard" \
+     -pkgpath "gno.land/r/<your-g1-addr>/questledger" \
      -pkgdir ./realm \
      -gas-fee 5000ugnot -gas-wanted 5000000 \
      -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 \
-     tavern
+     questledger
    ```
 
    Wait a few seconds for the package to be enabled, then open
-   `https://onyx.testnets.gno.land/r/<your-g1-addr>/tavernboard`.
+   `https://onyx.testnets.gno.land/r/<your-g1-addr>/questledger`.
 
 5. **Try the full loop** (poster posts, hunter claims… use a second key for
    the hunter):
 
    ```bash
    # Post a quest with a 100000ugnot reward escrowed
-   gnokey maketx call -pkgpath "gno.land/r/<your-g1-addr>/tavernboard" \
+   gnokey maketx call -pkgpath "gno.land/r/<your-g1-addr>/questledger" \
      -func PostQuest \
-     -args "Write a haiku about this tavern" \
+     -args "Write a haiku about Quest Ledger" \
      -args "Three lines, posted as proof link" \
      -args "writing" -args 48 \
      -send 100000ugnot \
      -gas-fee 2000ugnot -gas-wanted 2000000 \
      -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 \
-     tavern
+     questledger
 
    # Hunter claims quest #1, submits proof
-   gnokey maketx call -pkgpath "gno.land/r/<your-g1-addr>/tavernboard" \
+   gnokey maketx call -pkgpath "gno.land/r/<your-g1-addr>/questledger" \
      -func ClaimQuest -args 1 \
      -gas-fee 2000ugnot -gas-wanted 2000000 \
      -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 \
      hunter
 
-   gnokey maketx call -pkgpath "gno.land/r/<your-g1-addr>/tavernboard" \
+   gnokey maketx call -pkgpath "gno.land/r/<your-g1-addr>/questledger" \
      -func SubmitProof -args 1 -args "https://example.com/my-haiku" \
      -gas-fee 2000ugnot -gas-wanted 2000000 \
      -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 \
      hunter
 
    # Poster approves — escrow pays the hunter
-   gnokey maketx call -pkgpath "gno.land/r/<your-g1-addr>/tavernboard" \
+   gnokey maketx call -pkgpath "gno.land/r/<your-g1-addr>/questledger" \
      -func ApproveQuest -args 1 \
      -gas-fee 2000ugnot -gas-wanted 2000000 \
      -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 \
-     tavern
+     questledger
    ```
 
    Refresh the realm page after each step: the board, quest status and
@@ -236,7 +236,7 @@ real product is the realm itself, usable from gnoweb with no frontend at all.
 - Approval is the poster's call: a poster who refuses to approve delivered
   work can stall payment (the escrow stays locked, they cannot take it back
   after proof submission — the dispute-window roadmap item fixes this).
-- Linear scans over quests/stats: fine for a tavern board, would move to an
+- Linear scans over quests/stats: fine for a quest board, would move to an
   AVL tree at thousands of quests.
 - Native ugnot rewards only in v1.
 
