@@ -43,7 +43,7 @@ asserting real ugnot balance changes through the banker, not mocks.
 ## Links
 
 - Repo: https://github.com/LLawliettttt/tavern-board-gno
-- Live realm: https://onyx.testnets.gno.land/r/g1lr2e4eh6sausezzwj6u5py27rfpsre2w2ncuet/questledger (namespace worker address; deploy pending faucet funding - see status below)
+- Live realm: https://onyx.testnets.gno.land/r/g1lr2e4eh6sausezzwj6u5py27rfpsre2w2ncuet/questledger (addpkg landed on Onyx; package parked under the chain's inert code-submission policy until the package approver enables it - see status below)
 - Demo video file: docs/media/quest-ledger-demo.mp4 (113s, in repo; upload link to fill in)
 
 ## Tech
@@ -57,28 +57,32 @@ HTML landing/demo page. Tests: `gno test` 8/8 PASS, `gno fmt` + `gno lint` clean
 - Worker keys dibuat agent: poster `g1lr2e4eh6sausezzwj6u5py27rfpsre2w2ncuet`, hunter `g19pge9fypa4ld265u32fqgu78w37qr34t608cj4` (keystore lokal agent, bukan akun Ilham).
 - Namespace realm sudah diset ke alamat worker di gnomod.toml + test, retest 8/8 PASS, ter-push.
 - Video demo 113 detik jadi: docs/media/quest-ledger-demo.mp4.
-- MENTOK: faucet Onyx (faucet.gno.land) wajib hCaptcha/GitHub OAuth; agent tidak bisa melewatinya. Saldo worker masih 0, deploy+seed menunggu funding.
-- Sisa langkah manusia seminimal mungkin: selesaikan hCaptcha faucet untuk alamat poster di atas (pilih Onyx, amount terbesar), lalu agent deploy+seed; upload video; submit DoraHacks.
+- Faucet 300 GNOT masuk ke poster (12 Des). Deploy addpkg mendarat di Onyx:
+  tx `b82c528f49b349ea342e8b57cdd234805432cf65d10723e5f61cb3221ac4a5fb`
+  height 1806008 (percobaan pertama `Tyymde0Jbnbr+NjGzC73ZwEPR0GIsZ0/5fId46whnSc=`
+  OutOfGas di 10M, butuh 36,5M; deploy ulang gas-wanted 60M sukses).
+- Onyx memakai inert code-submission policy: package tersimpan parkir
+  (terverifikasi di `vm/qinertpaths`, antrean 277 package) sampai approver
+  chain mengirim MsgEnablePackage. Enable terakhir di chain height 1798719,
+  jadi approver sedang lambat/macet; realm belum menjawab Render sampai
+  di-enable. Ini di luar kendali deployer.
+- Hunter sudah didanai 5 GNOT dari poster (tx
+  `9d7083c41c4b26c938abf7bceaa6e02db54114945750ab5ec4a520dea401298d`),
+  siap seed 2-3 quest + loop claim/proof/approve begitu realm enabled.
+- Sisa langkah manusia: upload video; submit DoraHacks sebelum 18 Des 08:00 WIB.
 
 ## Checklist langkah Ilham (urut)
 
-1. **Faucet** — buat key kalau belum ada (`gnokey add questledger`, catat alamat
-   `g1...`), lalu minta testnet ugnot di https://faucet.gno.land (pilih Onyx,
-   selesaikan hCaptcha). Minta cukup untuk storage deposit deploy + gas.
-2. **Namespace** — pakai namespace alamat sendiri (zero-setup): edit
-   `realm/gnomod.toml` dan `realm/questledger_test.gno` `realmPath` menjadi
-   `gno.land/r/<g1-addr>/questledger`. Perintah persis ada di README bagian
-   "Deploy to the Onyx testnet".
-3. **Deploy** — jalankan `gnokey maketx addpkg` dari README, tunggu package
-   enabled, buka `https://onyx.testnets.gno.land/r/<g1-addr>/questledger`.
-4. **Seed quest** — post 2–3 quest contoh dengan reward kecil (perintah
-   PostQuest di README), claim + proof + approve satu quest memakai key kedua
-   (`hunter`) supaya board dan leaderboard tidak kosong saat dinilai.
-5. **Video** — rekam demo ≤2 menit mengikuti docs/VIDEO_SCRIPT.md, upload
-   (YouTube unlisted/public), salin linknya.
+1. ~~Faucet~~ SELESAI (agent): 300 GNOT masuk ke poster.
+2. ~~Namespace~~ SELESAI: namespace alamat worker.
+3. ~~Deploy~~ SELESAI (agent): addpkg mendarat; menunggu approver chain
+   meng-enable package (inert policy Onyx), agent memantau + seed begitu live.
+4. ~~Seed quest~~ MENUNGGU ENABLE: hunter sudah didanai, agent yang menjalankan.
+5. **Video** — upload docs/media/quest-ledger-demo.mp4 (YouTube
+   unlisted/public), salin linknya.
 6. **Submit DoraHacks** sebelum **18 Des 08:00 WIB**: project name, one-liner,
    description, repo link, live realm link, video link dari dokumen ini.
-   Jangan tunggu hari terakhir — sisakan buffer untuk faucet/deploy yang macet.
+   Jangan tunggu hari terakhir.
 
 ## Catatan jujur untuk juri (sudah ada di README)
 

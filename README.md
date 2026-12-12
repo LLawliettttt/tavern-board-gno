@@ -8,10 +8,14 @@ approves. No platform in the middle, no "trust me, I'll pay you later", no
 spreadsheet of who owes whom.
 
 > **Deployment status:** the realm is complete and fully tested locally
-> (`gno test`, 8/8 passing — see below) and is ready to deploy to the Onyx
-> testnet with the exact commands in [Deploy](#deploy-to-the-onyx-testnet).
-> The live realm link will be added here after deployment:
-> `https://onyx.testnets.gno.land/r/<namespace>/questledger` *(pending deploy)*
+> (`gno test`, 8/8 passing — see below) and the `addpkg` transaction has
+> landed on the Onyx testnet (height 1806008, tx
+> `b82c528f49b349ea342e8b57cdd234805432cf65d10723e5f61cb3221ac4a5fb`).
+> Onyx runs an *inert* code-submission policy: a new package is stored
+> parked until the chain's package approver enables it
+> (`MsgEnablePackage`), so the realm answers reads only after that step.
+> Live link once enabled:
+> `https://onyx.testnets.gno.land/r/g1lr2e4eh6sausezzwj6u5py27rfpsre2w2ncuet/questledger`
 
 ## The problem
 
