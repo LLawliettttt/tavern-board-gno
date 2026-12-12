@@ -16,7 +16,7 @@ var (
 	other   = address("g1wfjkx6tsd9jkuapjta047h6lta047h6lducc3v")
 )
 
-const realmPath = "gno.land/r/ilhamsyidiq/questledger"
+const realmPath = "gno.land/r/g1lr2e4eh6sausezzwj6u5py27rfpsre2w2ncuet/questledger"
 
 func balanceOf(addr address) int64 {
 	return banker.NewReadonlyBanker().GetCoin(addr, Denom)
