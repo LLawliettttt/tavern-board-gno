@@ -43,7 +43,7 @@ asserting real ugnot balance changes through the banker, not mocks.
 ## Links
 
 - Repo: https://github.com/LLawliettttt/tavern-board-gno
-- Live realm: https://onyx.testnets.gno.land/r/g1lr2e4eh6sausezzwj6u5py27rfpsre2w2ncuet/questledger (addpkg landed on Onyx; package parked under the chain's inert code-submission policy until the package approver enables it - see status below)
+- Live realm: https://onyx.testnets.gno.land/r/g1lr2e4eh6sausezzwj6u5py27rfpsre2w2ncuet/questledger (LIVE on Onyx - enabled by the package approver, seeded with 3 quests, full claim/proof/approve/payout loop completed on-chain 14 Dec 2026; see status below)
 - Demo video file: docs/media/quest-ledger-demo.mp4 (113s, in repo; upload link to fill in)
 
 ## Tech
@@ -71,13 +71,38 @@ HTML landing/demo page. Tests: `gno test` 8/8 PASS, `gno fmt` + `gno lint` clean
   siap seed 2-3 quest + loop claim/proof/approve begitu realm enabled.
 - Sisa langkah manusia: upload video; submit DoraHacks sebelum 18 Des 08:00 WIB.
 
+## Status 14 Des 2026 — REALM LIVE (dikerjakan agent)
+
+- Approver chain akhirnya meng-enable package; `vm/qrender` menjawab
+  (board kosong) pada cek 14 Des 03:33 WIB, height chain 1838598.
+- Seed 3 quest dari poster, reward escrow total 4,5 GNOT:
+  #1 "Slay the Tavern Rat Problem" 2 GNOT (height 1838621, tx
+  `6c6e8f48f7f57263d2e776478df9929d3a1e4cfd7f3f225c50ca81669e141934`),
+  #2 "Deliver Ale to the Watchtower" 1,5 GNOT (height 1838623, tx
+  `39d6142f6284a1b91b64b06252110b0ec11fb5bbba4c926dae4965259f3e212b`),
+  #3 "Map the Whispering Cave" 1 GNOT (height 1838624, tx
+  `d53979206b8062f3e4766af9fc4be9dfa95de5d4cbfd69a6f8a1a369bece7d79`).
+- Loop penuh quest #1: hunter claim (height 1838627, tx
+  `bd3db7d250b9211ccc0d26f600122c4d24e7a849d0b4277a3cee47c74048842a`),
+  hunter submit proof (height 1838629, tx
+  `a6ebb8b8ed332ca97a6611fc3198c8f8bc33a6775534c3ac6fb8c2ab4aa5a694`),
+  poster approve (height 1838630, tx
+  `707ba36c2a31bc202b3fe5c63e08fdc38d59ac5f383c808cc7732534c32543a6`) —
+  escrow membayar hunter 2 GNOT.
+- Terverifikasi live: #1 completed, #2–#3 open, escrow tersisa 2,5 GNOT,
+  leaderboard hunter 1 completed / earned 2 GNOT, poster 3 posted /
+  paid out 2 GNOT. Saldo hunter 5 → 6,956 GNOT (2 GNOT payout − gas).
+- Sisa langkah manusia TIDAK berubah: upload video; submit DoraHacks
+  sebelum 18 Des 08:00 WIB.
+
 ## Checklist langkah Ilham (urut)
 
 1. ~~Faucet~~ SELESAI (agent): 300 GNOT masuk ke poster.
 2. ~~Namespace~~ SELESAI: namespace alamat worker.
-3. ~~Deploy~~ SELESAI (agent): addpkg mendarat; menunggu approver chain
-   meng-enable package (inert policy Onyx), agent memantau + seed begitu live.
-4. ~~Seed quest~~ MENUNGGU ENABLE: hunter sudah didanai, agent yang menjalankan.
+3. ~~Deploy~~ SELESAI (agent): addpkg mendarat dan package sudah di-enable
+   approver chain 14 Des; realm LIVE.
+4. ~~Seed quest~~ SELESAI (agent, 14 Des): 3 quest ter-seed, loop penuh
+   claim/proof/approve/payout quest #1 selesai on-chain (lihat status di atas).
 5. **Video** — upload docs/media/quest-ledger-demo.mp4 (YouTube
    unlisted/public), salin linknya.
 6. **Submit DoraHacks** sebelum **18 Des 08:00 WIB**: project name, one-liner,

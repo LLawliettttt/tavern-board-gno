@@ -7,15 +7,29 @@ claims the quest, submits proof of work, and gets paid the moment the poster
 approves. No platform in the middle, no "trust me, I'll pay you later", no
 spreadsheet of who owes whom.
 
-> **Deployment status:** the realm is complete and fully tested locally
-> (`gno test`, 8/8 passing — see below) and the `addpkg` transaction has
-> landed on the Onyx testnet (height 1806008, tx
-> `b82c528f49b349ea342e8b57cdd234805432cf65d10723e5f61cb3221ac4a5fb`).
-> Onyx runs an *inert* code-submission policy: a new package is stored
-> parked until the chain's package approver enables it
-> (`MsgEnablePackage`), so the realm answers reads only after that step.
-> Live link once enabled:
+> **Deployment status: LIVE on the Onyx testnet.**
 > `https://onyx.testnets.gno.land/r/g1lr2e4eh6sausezzwj6u5py27rfpsre2w2ncuet/questledger`
+>
+> The `addpkg` transaction landed at height 1806008 (tx
+> `b82c528f49b349ea342e8b57cdd234805432cf65d10723e5f61cb3221ac4a5fb`); the
+> package was then parked under Onyx's *inert* code-submission policy until
+> the chain's package approver enabled it (`MsgEnablePackage`). It is now
+> enabled and answering `Render`. On 14 Dec 2026 the board was seeded and a
+> full escrow loop was run end-to-end on-chain:
+>
+> | Step | Height | Tx |
+> |---|---|---|
+> | Post quest #1 (2 GNOT escrow) | 1838621 | `6c6e8f48f7f57263d2e776478df9929d3a1e4cfd7f3f225c50ca81669e141934` |
+> | Post quest #2 (1.5 GNOT escrow) | 1838623 | `39d6142f6284a1b91b64b06252110b0ec11fb5bbba4c926dae4965259f3e212b` |
+> | Post quest #3 (1 GNOT escrow) | 1838624 | `d53979206b8062f3e4766af9fc4be9dfa95de5d4cbfd69a6f8a1a369bece7d79` |
+> | Hunter claims #1 | 1838627 | `bd3db7d250b9211ccc0d26f600122c4d24e7a849d0b4277a3cee47c74048842a` |
+> | Hunter submits proof | 1838629 | `a6ebb8b8ed332ca97a6611fc3198c8f8bc33a6775534c3ac6fb8c2ab4aa5a694` |
+> | Poster approves, escrow pays hunter | 1838630 | `707ba36c2a31bc202b3fe5c63e08fdc38d59ac5f383c808cc7732534c32543a6` |
+>
+> Verified live state after the loop: quest #1 `completed`, quests #2–#3
+> `open`, 2.5 GNOT still in escrow, leaderboard shows the hunter with
+> 1 completion / 2 GNOT earned and the poster with 3 posted / 2 GNOT paid
+> out. Locally the realm is fully tested (`gno test`, 8/8 passing).
 
 ## The problem
 
